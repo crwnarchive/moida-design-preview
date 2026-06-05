@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=414, initial-scale=1.0">
+<title>모이다 디자인 미리보기</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 0;
+    color: #191F28;
+  }
+
+  /* ── Layout ── */
+  .container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1400px;
+    padding: 0 20px;
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .column-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8B95A1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .vs-label {
+    font-size: 28px;
+    font-weight: 900;
+    color: #4E5968;
+    align-self: center;
+    margin-top: 380px;
+  }
+
+  /* ── Phone Frame ── */
+  .phone {
+    width: 375px;
+    height: 812px;
+    background: #F2F4F6;
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+    position: relative;
+    border: 6px solid #222;
+  }
+  .phone.dark { background: #17171C; }
+  .phone-inner {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .phone-inner::-webkit-scrollbar { display: none; }
+
+  /* ── Status bar ── */
+  .status-bar {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .status-bar.dark { color: #fff; }
+
+  /* ── Common ── */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0 16px 10px;
+    padding: 18px;
+  }
+  .card.dark {
+    background: #1F1F26;
+    color: #fff;
+  }
+  .text-sub { color: #8B95A1; }
+  .text-strong { color: #191F28; font-weight: 700; }
+  .text-strong.dark { color: #fff; }
+
+  /* ── Gradient Definitions ── */
+  .moida-gradient {
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+  }
+  .moida-gradient-text {
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .moida-gradient-subtle {
+    background: linear-gradient(135deg, rgba(0,210,200,0.08), rgba(49,130,246,0.08), rgba(139,92,246,0.08));
+  }
+
+  /* ── Tab Selector ── */
+  .tab-selector {
+    display: flex;
+    padding: 8px 16px;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .tab-selector .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B95A1;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-selector .tab.active-old {
+    color: #3182F6;
+    background: rgba(49,130,246,0.1);
+  }
+  .tab-selector .tab.active-new {
+    color: #fff;
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+  }
+
+  /* ── Login Screen ── */
+  .login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 50px);
+    padding: 24px;
+  }
+  .app-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+  .app-icon.old {
+    background: #fff;
+    border: 1px solid #E5E8EB;
+    box-shadow: 0 8px 20px rgba(49,130,246,0.25);
+    color: #3182F6;
+  }
+  .app-icon.new {
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+    box-shadow: 0 8px 30px rgba(49,130,246,0.3), 0 4px 15px rgba(139,92,246,0.2);
+    color: #fff;
+  }
+  .app-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .app-slogan {
+    font-size: 15px;
+    color: #8B95A1;
+    margin-bottom: 48px;
+  }
+  .login-btn {
+    width: 100%;
+    height: 54px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    letter-spacing: -0.3px;
+  }
+  .btn-apple { background: #000; color: #fff; }
+  .btn-kakao { background: #FEE500; color: #3C1E1E; }
+
+  /* ── Home Tab ── */
+  .home-header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .home-header .group-name {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+  .role-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .role-badge.old {
+    background: rgba(49,130,246,0.1);
+    color: #3182F6;
+  }
+  .role-badge.new {
+    background: linear-gradient(135deg, rgba(0,210,200,0.15), rgba(139,92,246,0.15));
+    color: #7C3AED;
+  }
+
+  /* ── Hero Banner (NEW) ── */
+  .hero-banner {
+    margin: 0 16px 12px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #00D2C8, #3182F6 50%, #8B5CF6);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero-banner .banner-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+  }
+  .hero-banner .banner-sub {
+    font-size: 13px;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+  .hero-banner .member-count {
+    margin-top: 12px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .hero-banner .member-label {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  /* ── Fee Progress ── */
+  .fee-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: #E5E8EB;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .fee-progress .fill-old {
+    height: 100%;
+    width: 72%;
+    background: #3182F6;
+    border-radius: 4px;
+  }
+  .fee-progress .fill-new {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, #00D2C8, #3182F6);
+    border-radius: 4px;
+  }
+
+  /* ── Celebration Card ── */
+  .cel-card {
+    margin: 0 16px 10px;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .cel-card.old {
+    background: #fff;
+    border-left: 4px solid #3182F6;
+  }
+  .cel-card.new-happy {
+    background: #fff;
+    border-left: 4px solid transparent;
+    border-image: linear-gradient(180deg, #00D2C8, #3182F6) 1;
+    border-radius: 16px;
+    /* workaround for border-image + border-radius */
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(180deg, #00D2C8, #3182F6) border-box;
+    border: 2px solid transparent;
+    border-left-width: 4px;
+  }
+  .cel-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .cel-badge.old { background: rgba(49,130,246,0.12); color: #3182F6; }
+  .cel-badge.new { 
+    background: linear-gradient(135deg, rgba(0,210,200,0.12), rgba(49,130,246,0.12));
+    color: #0EA5E9;
+  }
+
+  /* ── FAB ── */
+  .fab {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(49,130,246,0.35);
+    cursor: pointer;
+    z-index: 10;
+  }
+  .fab.old { background: #3182F6; }
+  .fab.new {
+    background: linear-gradient(135deg, #3182F6, #8B5CF6);
+    box-shadow: 0 4px 20px rgba(139,92,246,0.35);
+  }
+
+  /* ── Bottom Nav ── */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: 8px;
+    border-top: 1px solid #E5E8EB;
+  }
+  .bottom-nav.light { background: #fff; }
+  .bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #8B95A1;
+  }
+  .nav-item .nav-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .nav-item.active-old { color: #3182F6; }
+  .nav-item.active-new .nav-icon {
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-item.active-new { color: #7C3AED; }
+
+  /* ── Section Headers ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px 8px;
+  }
+  .section-header .title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .section-count {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .section-count.old {
+    background: rgba(49,130,246,0.1);
+    color: #3182F6;
+  }
+  .section-count.new {
+    background: linear-gradient(135deg, rgba(0,210,200,0.12), rgba(49,130,246,0.12));
+    color: #0891B2;
+  }
+
+  /* ── Notice Card ── */
+  .notice-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .notice-dot.old { background: #3182F6; }
+  .notice-dot.new { background: linear-gradient(135deg, #00D2C8, #8B5CF6); }
+
+  /* ── Empty State ── */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .empty-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .empty-icon.old { background: #F2F4F6; color: #8B95A1; }
+  .empty-icon.new {
+    background: linear-gradient(135deg, rgba(0,210,200,0.1), rgba(139,92,246,0.1));
+    color: #3182F6;
+  }
+
+  /* ── Page Title ── */
+  .page-title {
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── Divider Label ── */
+  .screen-divider {
+    width: 100%;
+    text-align: center;
+    padding: 16px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8B95A1;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Event list item ── */
+  .event-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F2F4F6;
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-date-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .event-date-box.old { background: rgba(49,130,246,0.08); color: #3182F6; }
+  .event-date-box.new { 
+    background: linear-gradient(135deg, rgba(0,210,200,0.1), rgba(49,130,246,0.1));
+    color: #0891B2;
+  }
+  .event-date-box .day { font-size: 18px; line-height: 1; }
+  .event-date-box .month { font-size: 9px; }
+
+  /* ── Action buttons (detail) ── */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    margin: 0 16px;
+  }
+  .action-btn {
+    flex: 1;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .action-btn.old {
+    background: rgba(49,130,246,0.1);
+    color: #3182F6;
+  }
+  .action-btn.new {
+    background: linear-gradient(135deg, rgba(0,210,200,0.08), rgba(49,130,246,0.1), rgba(139,92,246,0.08));
+    color: #3182F6;
+    border: 1px solid rgba(49,130,246,0.15);
+  }
+
+  /* ── Toggle ── */
+  .toggle-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: inherit;
+  }
+  .toggle-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .toggle-btn.active {
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+    color: #fff;
+  }
+  .toggle-btn.inactive {
+    background: rgba(255,255,255,0.1);
+    color: #8B95A1;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── Comparison wrapper ── */
+  .comparison {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 8px;
+  }
+  .comp-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .comp-label {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .comp-label.before { background: rgba(139,149,161,0.2); color: #8B95A1; }
+  .comp-label.after { 
+    background: linear-gradient(135deg, #00D2C8, #3182F6, #8B5CF6);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ══════════════ BEFORE Column ══════════════ -->
+<div class="comp-col">
+  <div class="comp-label before">BEFORE (현재)</div>
+  
+  <!-- Phone 1: Login -->
+  <div class="phone" style="margin-bottom: 32px;">
+    <div class="phone-inner">
+      <div class="status-bar"><span>9:41</span><span>⚡</span></div>
+      <div class="login-screen">
+        <div class="app-icon old">모</div>
+        <div class="app-name" style="color:#191F28;">모이다</div>
+        <div class="app-slogan">모임을 더 쉽게, 회비를 더 간편하게</div>
+        <button class="login-btn btn-apple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Apple로 시작하기
+        </button>
+        <button class="login-btn btn-kakao">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#3C1E1E"><path d="M12 3C6.48 3 2 6.58 2 10.9c0 2.78 1.86 5.22 4.66 6.6l-1.2 4.38c-.04.15.13.27.26.18l5.19-3.43c.36.03.72.05 1.09.05 5.52 0 10-3.58 10-7.98S17.52 3 12 3z"/></svg>
+          카카오로 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone 2: Home -->
+  <div class="phone" style="margin-bottom: 32px;">
+    <div class="phone-inner">
+      <div class="status-bar"><span>9:41</span><span>⚡</span></div>
+      
+      <div class="home-header">
+        <span class="group-name">쟁이정이</span>
+        <span class="role-badge old">회장</span>
+        <span style="margin-left:auto; color:#8B95A1; font-size:13px;">회원 8명</span>
+      </div>
+
+      <div class="tab-selector">
+        <div class="tab active-old">홈</div>
+        <div class="tab">소식</div>
+        <div class="tab">회비</div>
+        <div class="tab">캘린더</div>
+      </div>
+
+      <!-- Fee Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:15px; font-weight:700;">6월 회비 현황</span>
+          <span style="font-size:13px; color:#8B95A1;">5/8명 납부</span>
+        </div>
+        <div class="fee-progress">
+          <div class="fill-old"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:13px;">
+          <span style="color:#22C55E; font-weight:600;">납부 5명</span>
+          <span style="color:#F04452; font-weight:600;">미납 3명</span>
+        </div>
+      </div>
+
+      <!-- Notice -->
+      <div class="section-header">
+        <span class="title">최근 공지</span>
+        <span class="section-count old">2</span>
+      </div>
+      <div class="card">
+        <div style="font-size:14px; padding:4px 0;">
+          <span class="notice-dot old"></span>
+          <span style="font-weight:600;">6월 정기모임 안내</span>
+          <span style="color:#8B95A1; font-size:12px; margin-left:8px;">오늘</span>
+        </div>
+        <div style="font-size:14px; padding:4px 0;">
+          <span class="notice-dot old"></span>
+          <span style="font-weight:600;">회칙 변경 투표</span>
+          <span style="color:#8B95A1; font-size:12px; margin-left:8px;">어제</span>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="section-header">
+        <span class="title">다가오는 일정</span>
+        <span class="section-count old">3</span>
+      </div>
+      <div class="card">
+        <div class="event-item">
+          <div class="event-date-box old">
+            <span class="month">6월</span>
+            <span class="day">15</span>
+          </div>
+          <div>
+            <div style="font-size:15px; font-weight:600;">정기모임</div>
+            <div style="font-size:12px; color:#8B95A1;">강남역 카페</div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box old">
+            <span class="month">6월</span>
+            <span class="day">22</span>
+          </div>
+          <div>
+            <div style="font-size:15px; font-weight:600;">김철수 결혼식</div>
+            <div style="font-size:12px; color:#8B95A1;">강남 웨딩홀</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celebration -->
+      <div class="section-header">
+        <span class="title">경조사</span>
+        <span class="section-count old">1</span>
+      </div>
+      <div class="cel-card old">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <span class="cel-badge old">경사 · 결혼</span>
+            <span style="font-size:13px; color:#8B95A1;">김철수</span>
+          </div>
+          <div style="font-size:16px; font-weight:700; letter-spacing:-0.3px;">김철수 결혼식</div>
+          <div style="font-size:13px; color:#8B95A1; margin-top:4px;">2025.06.22 · 강남 웨딩홀</div>
+        </div>
+        <span style="color:#8B95A1; font-size:18px;">›</span>
+      </div>
+
+      <!-- FAB -->
+      <div class="fab old">+ 경조사 등록</div>
+
+      <!-- Bottom Nav -->
+      <div class="bottom-nav light">
+        <div class="nav-item active-old">
+          <div class="nav-icon">🏠</div>
+          <span>홈</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">📢</div>
+          <span>소식</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">💰</div>
+          <span>회비</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">📅</div>
+          <span>캘린더</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">⚙️</div>
+          <span>설정</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ AFTER Column ══════════════ -->
+<div class="comp-col">
+  <div class="comp-label after">AFTER (개선안)</div>
+  
+  <!-- Phone 1: Login -->
+  <div class="phone" style="margin-bottom: 32px;">
+    <div class="phone-inner">
+      <div class="status-bar"><span>9:41</span><span>⚡</span></div>
+      <div class="login-screen" style="background: linear-gradient(180deg, rgba(0,210,200,0.03) 0%, transparent 40%);">
+        <div class="app-icon new">모</div>
+        <div class="app-name moida-gradient-text">모이다</div>
+        <div class="app-slogan">모임을 더 쉽게, 회비를 더 간편하게</div>
+        <button class="login-btn btn-apple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Apple로 시작하기
+        </button>
+        <button class="login-btn btn-kakao">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#3C1E1E"><path d="M12 3C6.48 3 2 6.58 2 10.9c0 2.78 1.86 5.22 4.66 6.6l-1.2 4.38c-.04.15.13.27.26.18l5.19-3.43c.36.03.72.05 1.09.05 5.52 0 10-3.58 10-7.98S17.52 3 12 3z"/></svg>
+          카카오로 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone 2: Home -->
+  <div class="phone" style="margin-bottom: 32px;">
+    <div class="phone-inner">
+      <div class="status-bar"><span>9:41</span><span>⚡</span></div>
+
+      <!-- Hero Banner (NEW!) -->
+      <div class="hero-banner">
+        <div class="banner-sub">우리 모임</div>
+        <div class="banner-title">쟁이정이</div>
+        <div style="display:flex; align-items:flex-end; gap:16px; margin-top:8px;">
+          <div>
+            <div class="member-label">회원</div>
+            <div class="member-count">8명</div>
+          </div>
+          <div style="margin-left:auto;">
+            <span style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">회장</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-selector">
+        <div class="tab active-new">홈</div>
+        <div class="tab">소식</div>
+        <div class="tab">회비</div>
+        <div class="tab">캘린더</div>
+      </div>
+
+      <!-- Fee Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:15px; font-weight:700;">6월 회비 현황</span>
+          <span style="font-size:13px; color:#8B95A1;">5/8명 납부</span>
+        </div>
+        <div class="fee-progress">
+          <div class="fill-new"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:13px;">
+          <span style="color:#22C55E; font-weight:600;">납부 5명</span>
+          <span style="color:#F04452; font-weight:600;">미납 3명</span>
+        </div>
+      </div>
+
+      <!-- Notice -->
+      <div class="section-header">
+        <span class="title">최근 공지</span>
+        <span class="section-count new">2</span>
+      </div>
+      <div class="card">
+        <div style="font-size:14px; padding:4px 0;">
+          <span class="notice-dot new"></span>
+          <span style="font-weight:600;">6월 정기모임 안내</span>
+          <span style="color:#8B95A1; font-size:12px; margin-left:8px;">오늘</span>
+        </div>
+        <div style="font-size:14px; padding:4px 0;">
+          <span class="notice-dot new"></span>
+          <span style="font-weight:600;">회칙 변경 투표</span>
+          <span style="color:#8B95A1; font-size:12px; margin-left:8px;">어제</span>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="section-header">
+        <span class="title">다가오는 일정</span>
+        <span class="section-count new">3</span>
+      </div>
+      <div class="card">
+        <div class="event-item">
+          <div class="event-date-box new">
+            <span class="month">6월</span>
+            <span class="day">15</span>
+          </div>
+          <div>
+            <div style="font-size:15px; font-weight:600;">정기모임</div>
+            <div style="font-size:12px; color:#8B95A1;">강남역 카페</div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box new">
+            <span class="month">6월</span>
+            <span class="day">22</span>
+          </div>
+          <div>
+            <div style="font-size:15px; font-weight:600;">김철수 결혼식</div>
+            <div style="font-size:12px; color:#8B95A1;">강남 웨딩홀</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celebration -->
+      <div class="section-header">
+        <span class="title">경조사</span>
+        <span class="section-count new">1</span>
+      </div>
+      <div style="margin:0 16px 10px; border-radius:16px; padding:16px; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(180deg, #00D2C8, #3182F6) border-box; border: 1.5px solid transparent; border-left: 4px solid transparent; display:flex; align-items:center; gap:14px;">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <span class="cel-badge new">경사 · 결혼</span>
+            <span style="font-size:13px; color:#8B95A1;">김철수</span>
+          </div>
+          <div style="font-size:16px; font-weight:700; letter-spacing:-0.3px;">김철수 결혼식</div>
+          <div style="font-size:13px; color:#8B95A1; margin-top:4px;">2025.06.22 · 강남 웨딩홀</div>
+        </div>
+        <span style="color:#8B95A1; font-size:18px;">›</span>
+      </div>
+
+      <!-- FAB -->
+      <div class="fab new">+ 경조사 등록</div>
+
+      <!-- Bottom Nav -->
+      <div class="bottom-nav light">
+        <div class="nav-item active-new">
+          <div class="nav-icon">🏠</div>
+          <span>홈</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">📢</div>
+          <span>소식</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">💰</div>
+          <span>회비</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">📅</div>
+          <span>캘린더</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">⚙️</div>
+          <span>설정</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+</body>
+</html>
